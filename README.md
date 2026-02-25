@@ -1,86 +1,178 @@
 # 🔁 PalindromeChecker
 
-A **console-based Java application** that validates whether a given string is a palindrome under different conditions, while reinforcing core programming fundamentals and data structure concepts.
+A console-based Java application that validates whether a given string is a **palindrome** under multiple conditions — built to strengthen core programming fundamentals and data structure concepts.
+
+---
+
+## 📌 Objective
+
+Design and implement a console application in Java that:
+- Checks strings for palindrome validity under **4 different modes**
+- Applies key **data structures** (Stack, Deque, arrays) and **algorithms** (two-pointer)
+- Provides an **interactive menu** with a built-in demo for quick testing
 
 ---
 
 ## ✨ Features
 
-| # | Mode | Description | Concept |
-|---|------|-------------|---------|
-| 1 | **Simple Check** | Ignores case & spaces | Two-pointer technique |
-| 2 | **Alphanumeric Only** | Ignores all non-alphanumeric characters | Character filtering + two pointers |
-| 3 | **Numeric Palindrome** | Checks if an integer reads the same reversed | Math (mod / division) |
-| 4 | **Sentence Palindrome** | Ignores punctuation, spaces, case | Stack (LIFO comparison) |
-| 5 | **Recursive Check** | Classic recursive palindrome test | Recursion fundamentals |
+| Mode | Description | Approach Used |
+|------|-------------|---------------|
+| **Strict** | Exact character-by-character match | Two-pointer on `char[]` |
+| **Case-Insensitive** | Ignores uppercase/lowercase differences | Two-pointer after `.toLowerCase()` |
+| **Alphanumeric** | Ignores spaces, punctuation, and case | Stack-based (push/pop halves) |
+| **Sentence (Word-level)** | Checks if words read the same forwards and backwards | Deque (poll from both ends) |
+
+---
+
+## 🗂️ Project Structure
+
+```
+PalindromeChecker/
+│
+├── PalindromeChecker.java   # Main application file (all logic + menu)
+└── README.md                # Project documentation
+```
 
 ---
 
 ## 🚀 Getting Started
 
 ### Prerequisites
+- Java JDK 8 or higher installed
+- A terminal / command prompt
 
-- **Java 8+** (tested with Java 23)
-
-### Compile
-
-```bash
-javac -d out src/palindrome/*.java
-```
-
-### Run
+### Compile & Run
 
 ```bash
-java -cp out palindrome.PalindromeChecker
+# Compile
+javac PalindromeChecker.java
+
+# Run
+java PalindromeChecker
 ```
 
 ---
 
-## 📸 Example
+## 🖥️ Usage
+
+Once running, you'll see an interactive menu:
 
 ```
-  ╔══════════════════════════════════════════════════╗
-  ║           ✦  PALINDROME CHECKER  ✦              ║
-  ║     Validate strings under different modes       ║
-  ╚══════════════════════════════════════════════════╝
-
-  ┌──────────────────────────────────────────┐
-  │              MAIN MENU                   │
-  ├──────────────────────────────────────────┤
-  │  1. Simple Check (ignore case & spaces)  │
-  │  2. Alphanumeric Only                    │
-  │  3. Numeric Palindrome                   │
-  │  4. Sentence Palindrome (Stack-based)    │
-  │  5. Recursive Check                      │
-  │  6. Exit                                 │
-  └──────────────────────────────────────────┘
-
-  ➤ Enter your choice: 2
-  Enter a string: A man, a plan, a canal: Panama
-
-  ─────────────────────────────────────────
-  Mode   : Alphanumeric Check
-  Input  : "A man, a plan, a canal: Panama"
-  Result : ✔ Palindrome!
-  ─────────────────────────────────────────
+╔══════════════════════════════════════════════════════════╗
+║           P A L I N D R O M E   C H E C K E R           ║
+╚══════════════════════════════════════════════════════════╝
+────────────────────────────────────────────────────────────
+MENU:
+  1. Check a string (all modes)
+  2. Choose a specific mode
+  3. Run built-in demo
+  4. Exit
 ```
+
+### Option 1 — Check a string across all modes
+Enter any string and instantly see results for all four palindrome modes.
+
+```
+Enter a string: A man, a plan, a canal: Panama
+
+  [Strict]                  → "A man, a plan, a canal: Panama" is NOT a palindrome.
+  [Case-Insensitive]        → "A man, a plan, a canal: Panama" is NOT a palindrome.
+  [Alphanumeric]            → "A man, a plan, a canal: Panama" is  a palindrome.
+  [Sentence (words)]        → "A man, a plan, a canal: Panama" is NOT a palindrome.
+```
+
+### Option 2 — Choose a specific mode
+Select one mode (a/b/c/d) and test your string against it only.
+
+### Option 3 — Built-in Demo
+Runs a curated set of test cases automatically to showcase all modes.
 
 ---
 
-## 🗂 Project Structure
+## 🧪 Sample Test Cases
 
-```
-PalindromeChecker/
-├── src/
-│   └── palindrome/
-│       ├── PalindromeChecker.java   # Main class (menu + console UI)
-│       └── PalindromeUtils.java     # Core palindrome logic
-├── .gitignore
-└── README.md
-```
+| Input | Strict | Case-Insensitive | Alphanumeric | Sentence |
+|-------|--------|-----------------|--------------|----------|
+| `racecar` | ✅ | ✅ | ✅ | ✅ |
+| `RaceCar` | ❌ | ✅ | ✅ | ❌ |
+| `A man, a plan, a canal: Panama` | ❌ | ❌ | ✅ | ❌ |
+| `No lemon, no melon` | ❌ | ❌ | ✅ | ❌ |
+| `Was it a car or a cat I saw` | ❌ | ❌ | ✅ | ❌ |
+| `madam I'm Adam` | ❌ | ❌ | ✅ | ❌ |
+| `cat ac cat` | ❌ | ❌ | ❌ | ✅ |
+| `hello` | ❌ | ❌ | ❌ | ❌ |
+
+---
+
+## 🧠 Concepts & Data Structures
+
+### Two-Pointer Technique
+Used in **Strict** and **Case-Insensitive** modes. Places one pointer at the start and one at the end of the character array, moving inward while comparing characters.
+- **Time Complexity:** O(n)
+- **Space Complexity:** O(1)
+
+### Stack (LIFO)
+Used in the **Alphanumeric** mode. The first half of the cleaned string is pushed onto a `Stack<Character>`. Each character of the second half is then compared against a popped element.
+- Demonstrates classic stack reversal property
+- **Time Complexity:** O(n) | **Space Complexity:** O(n/2)
+
+### Deque (Double-Ended Queue)
+Used in the **Sentence (word-level)** mode. Words are loaded into an `ArrayDeque`, then the front and back are polled simultaneously and compared.
+- Highlights Deque's bidirectional access advantage
+- **Time Complexity:** O(w) where w = word count
+
+### String Manipulation
+- `String.toLowerCase()` for case normalization
+- `Character.isLetterOrDigit()` for alphanumeric filtering
+- `String.split("\\s+")` for word tokenization
+
+---
+
+## 📚 Learning Outcomes
+
+By studying or extending this project, you will practice:
+- [x] Array traversal and the two-pointer pattern
+- [x] Stack operations (push, pop, isEmpty)
+- [x] Deque operations (pollFirst, pollLast, size)
+- [x] String processing and character classification
+- [x] Writing clean, menu-driven console applications in Java
+- [x] Thinking about time and space complexity trade-offs
+
+---
+
+## 🔧 Possible Extensions
+
+- Add **recursive** palindrome checking as a 5th mode
+- Support **file input** — check multiple strings from a `.txt` file
+- Implement a **GUI** version using Java Swing or JavaFX
+- Add **unit tests** with JUnit 5 for all four methods
+- Allow **longest palindromic substring** detection
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome!
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/new-mode`
+3. Commit your changes: `git commit -m 'Add recursive mode'`
+4. Push to the branch: `git push origin feature/new-mode`
+5. Open a Pull Request
 
 ---
 
 ## 📄 License
 
-This project is released under the [MIT License](https://opensource.org/licenses/MIT).
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+## 👤 Author
+
+**Your Name**
+- GitHub: [@yourusername](https://github.com/yourusername)
+
+---
+
+> *"A man, a plan, a canal: Panama"* — the classic palindrome that never gets old. 🛶
