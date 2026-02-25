@@ -1,15 +1,7 @@
 package palindrome;
 
 import java.util.Scanner;
-
-/**
- * Console-based interactive Palindrome Checker application.
- * Presents a menu-driven UI that lets the user choose between
- * five different palindrome-validation strategies.
- */
 public class PalindromeChecker {
-
-    // ── ANSI colour codes for pretty output ─────────────────────────────────
     private static final String RESET = "\u001B[0m";
     private static final String GREEN = "\u001B[32m";
     private static final String RED = "\u001B[31m";
@@ -29,14 +21,13 @@ public class PalindromeChecker {
             printMenu();
             System.out.print(CYAN + "  ➤ Enter your choice: " + RESET);
 
-            // Guard against non-integer input
             while (!scanner.hasNextInt()) {
                 System.out.println(RED + "  ✗ Please enter a valid number (1-6)." + RESET);
                 scanner.next();
                 System.out.print(CYAN + "  ➤ Enter your choice: " + RESET);
             }
             choice = scanner.nextInt();
-            scanner.nextLine(); // consume newline
+            scanner.nextLine(); 
 
             switch (choice) {
                 case 1 -> handleSimpleCheck(scanner);
@@ -55,8 +46,6 @@ public class PalindromeChecker {
         scanner.close();
     }
 
-    // ── Banner ──────────────────────────────────────────────────────────────
-
     private static void printBanner() {
         System.out.println();
         System.out.println(PURPLE + BOLD
@@ -69,8 +58,6 @@ public class PalindromeChecker {
                 "  ╚══════════════════════════════════════════════════╝"
                         + RESET);
     }
-
-    // ── Menu ────────────────────────────────────────────────────────────────
 
     private static void printMenu() {
         System.out.println();
@@ -85,8 +72,6 @@ public class PalindromeChecker {
         System.out.println("  │  6. Exit                                 │");
         System.out.println("  └──────────────────────────────────────────┘" + RESET);
     }
-
-    // ── Handlers ────────────────────────────────────────────────────────────
 
     private static void handleSimpleCheck(Scanner sc) {
         System.out.print(CYAN + "  Enter a string: " + RESET);
@@ -110,7 +95,7 @@ public class PalindromeChecker {
             System.out.print(CYAN + "  Enter an integer: " + RESET);
         }
         long number = sc.nextLong();
-        sc.nextLine(); // consume newline
+        sc.nextLine(); 
         boolean result = PalindromeUtils.isNumericPalindrome(number);
         printResult(String.valueOf(number), result, "Numeric Check (math-based)");
     }
@@ -128,8 +113,6 @@ public class PalindromeChecker {
         boolean result = PalindromeUtils.isRecursivePalindrome(input);
         printResult(input, result, "Recursive Check");
     }
-
-    // ── Result Printer ──────────────────────────────────────────────────────
 
     private static void printResult(String input, boolean isPalindrome, String mode) {
         System.out.println();
